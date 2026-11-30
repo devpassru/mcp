@@ -103,6 +103,29 @@ export function registerRekuroTools(server: McpServer): void {
   );
 
   server.registerTool(
+    "rekuro_update_plan",
+    {
+      description:
+        "Update an existing Rekuro billing plan (name, price in integer kopecks, status, plan_type, or addon_parent_codes).",
+      inputSchema: {
+        plan_id: z.string().uuid().describe("Rekuro plan UUID"),
+        name: z.string().min(1).optional().describe("Updated human-readable plan name"),
+        amount: z
+          .number()
+          .int()
+          .positive()
+          .optional()
+          .describe("Updated price in integer kopecks (e.g. 999000 for 9990 RUB)"),
+        status: z.enum(["active", "archived"]).optional(),
+        plan_type: z.enum(["base", "addon"]).optional(),
+        addon_parent_codes: z.array(z.string()).optional(),
+      },
+    },
+    async ({ plan_id, ...body }) =>
+      rekuroRequest(`/v1/plans/${encodeURIComponent(plan_id)}`, { method: "PATCH", body }),
+  );
+
+  server.registerTool(
     "rekuro_list_payments",
     {
       description: "List payments in Rekuro with optional status or customer_id filter.",

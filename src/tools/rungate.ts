@@ -70,7 +70,7 @@ export function registerRunGateTools(server: McpServer): void {
       },
     },
     async ({ model }) => {
-      const gatewayUrl = process.env.RUNGATE_GATEWAY_URL || "https://gateway.rungate.ru/v1";
+      const gatewayUrl = process.env.RUNGATE_GATEWAY_URL || "https://api.rungate.ru/v1";
       const selectedModel = model || "claude-3-7-sonnet";
 
       return {
@@ -83,7 +83,7 @@ export function registerRunGateTools(server: McpServer): void {
                 status: "active",
                 baseUrl: gatewayUrl,
                 authNote:
-                  "gateway.rungate.ru/v1 expects a RunGate Gateway API key (sk-...). Create one via rungate_create_gateway_key using your DEVPASS_TOKEN.",
+                  "api.rungate.ru/v1 expects a RunGate Gateway API key (sk-...). Create one via rungate_create_gateway_key using your DEVPASS_TOKEN.",
                 recommendedModel: selectedModel,
                 compatibleModels: [
                   "claude-3-7-sonnet",
@@ -124,11 +124,7 @@ export function registerRunGateTools(server: McpServer): void {
       description: "Create a new RunGate AI Gateway API key (sk-...) for LLM requests.",
       inputSchema: {
         name: z.string().min(1).max(64).describe("Key name (e.g. 'cursor-agent')"),
-        limitRub: z
-          .number()
-          .positive()
-          .optional()
-          .describe("Optional spend limit in RUB"),
+        limitRub: z.number().positive().optional().describe("Optional spend limit in RUB"),
       },
     },
     async ({ name, limitRub }) =>

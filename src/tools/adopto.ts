@@ -397,7 +397,13 @@ export function registerAdoptoTools(server: McpServer): void {
           .regex(/^#[0-9a-fA-F]{6}$/)
           .optional()
           .describe("Optional accent hex color (#RRGGBB)"),
-        cta_label: z.string().min(1).max(80).nullable().optional().describe("Optional CTA button text"),
+        cta_label: z
+          .string()
+          .min(1)
+          .max(80)
+          .nullable()
+          .optional()
+          .describe("Optional CTA button text"),
         preheader: z
           .string()
           .min(1)
@@ -502,7 +508,13 @@ export function registerAdoptoTools(server: McpServer): void {
           .regex(/^#[0-9a-fA-F]{6}$/)
           .optional()
           .describe("Optional accent hex color (#RRGGBB)"),
-        cta_label: z.string().min(1).max(80).nullable().optional().describe("Optional CTA button text"),
+        cta_label: z
+          .string()
+          .min(1)
+          .max(80)
+          .nullable()
+          .optional()
+          .describe("Optional CTA button text"),
         preheader: z
           .string()
           .min(1)
@@ -1271,11 +1283,7 @@ export function registerAdoptoTools(server: McpServer): void {
           .uuid()
           .optional()
           .describe("Optional project UUID (uses DEVPASS_TOKEN)"),
-        api_key: z
-          .string()
-          .min(1)
-          .optional()
-          .describe("Optional project API key"),
+        api_key: z.string().min(1).optional().describe("Optional project API key"),
       },
     },
     async ({ domain, dkim_selector, project_id, api_key }) => {

@@ -88,7 +88,7 @@ claude mcp add devpass npx -y @devpass/mcp --env DEVPASS_TOKEN="dp_live_your_act
 
 ### RunGate (Smart DNS & AI Gateway)
 
-- **`rungate_get_gateway_config`**: Get OpenAI-compatible baseUrl (`https://gateway.rungate.ru/v1`) and auth headers to call models (Claude, GPT-4o, DeepSeek) through RunGate.
+- **`rungate_get_gateway_config`**: Get OpenAI-compatible baseUrl (`https://api.rungate.ru/v1`) and auth headers to call models (Claude, GPT-4o, DeepSeek) through RunGate.
 - **`rungate_check_dns`**: Get OS-specific instructions for configuring DNS-over-HTTPS (DoH).
 
 ### RunPing (Uptime, SSL & Status Pages)
@@ -154,17 +154,17 @@ claude mcp add devpass npx -y @devpass/mcp --env DEVPASS_TOKEN="dp_live_your_act
 
 ## Environment Variables
 
-| Variable              | Description                                           | Default                         |
-| :-------------------- | :---------------------------------------------------- | :------------------------------ |
-| `DEVPASS_TOKEN`       | Master API token from `id.devpass.ru` (`dp_live_...`) | —                               |
-| `DEVPASS_API_URL`     | DevPass ID service endpoint                           | `https://id.devpass.ru`         |
-| `RUNPORT_DOMAIN`      | Base domain for public tunnels                        | `runport.ru`                    |
-| `SUBMITO_API_URL`     | Submito API endpoint                                  | `https://api.submito.ru`        |
-| `RUNGATE_GATEWAY_URL` | AI Gateway endpoint                                   | `https://gateway.rungate.ru/v1` |
-| `RUNPING_API_URL`     | RunPing API endpoint                                  | `https://runping.ru`            |
-| `ADOPTO_API_URL`      | Adopto API endpoint                                   | `https://api.adopto.ru`         |
-| `RUNDEPLOY_API_URL`   | RunDeploy API endpoint                                | `https://rundeploy.ru`          |
-| `ANSWERO_API_URL`     | Answero API endpoint                                  | `https://answero.ru`            |
+| Variable              | Description                                           | Default                     |
+| :-------------------- | :---------------------------------------------------- | :-------------------------- |
+| `DEVPASS_TOKEN`       | Master API token from `id.devpass.ru` (`dp_live_...`) | —                           |
+| `DEVPASS_API_URL`     | DevPass ID service endpoint                           | `https://id.devpass.ru`     |
+| `RUNPORT_DOMAIN`      | Base domain for public tunnels                        | `runport.ru`                |
+| `SUBMITO_API_URL`     | Submito API endpoint                                  | `https://api.submito.ru`    |
+| `RUNGATE_GATEWAY_URL` | AI Gateway endpoint                                   | `https://api.rungate.ru/v1` |
+| `RUNPING_API_URL`     | RunPing API endpoint                                  | `https://runping.ru`        |
+| `ADOPTO_API_URL`      | Adopto API endpoint                                   | `https://api.adopto.ru`     |
+| `RUNDEPLOY_API_URL`   | RunDeploy API endpoint                                | `https://rundeploy.ru`      |
+| `ANSWERO_API_URL`     | Answero API endpoint                                  | `https://answero.ru`        |
 
 ---
 
